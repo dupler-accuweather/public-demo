@@ -1,0 +1,27 @@
+openapi: 3.0.0
+info:
+  title: Jira Integration
+  version: 1.0.0
+paths:
+  /rest/api/3/search:
+    get:
+      summary: Search Jira issues
+      parameters:
+        - name: jql
+          in: query
+          required: true
+          schema:
+            type: string
+          description: JQL query string (e.g. project=ABC AND status="To Do")
+        - name: maxResults
+          in: query
+          schema:
+            type: integer
+            default: 5
+      responses:
+        '200':
+          description: List of Jira issues
+          content:
+            application/json:
+              schema:
+                type: object
